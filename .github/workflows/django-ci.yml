@@ -1,0 +1,36 @@
+name: Django CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-user-service:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: 3.10
+
+    - name: Install dependencies
+      run: |
+        pip install django
+        pip install djangorestframework
+        pip install requests
+
+    - name: Run migrations
+      run: |
+        cd user_service
+        python manage.py migrate
+
+    - name: Run tests
+      run: |
+        cd user_service
+        python manage.py test
